@@ -185,20 +185,24 @@ When multiple collectors return data about overlapping entities, the orchestrato
 
 ---
 
-### 8. Golden-Question Eval
+### 8. Agent Eval (blind A/B)
 
-**Problem:** No objective signal whether the knowledge base is compounding or decaying. Sessions feel fine until a stale fact produces a confidently wrong answer.
+**Problem:** No objective signal whether a change to an agent definition made the agent better or worse. A single run of a question set against a knowledge base that keeps moving cannot tell signal from noise: thirteen paired questions detect a real 70% win rate about one time in five.
 
-**Pattern:** Per-domain `golden-questions.md` (scaffold: `assets/golden-questions-template.md`) — 10-20 questions where a wrong answer matters, sourced from real sessions plus adversarial and must-pass ground-truth cases.
+**Pattern:** A per-domain eval suite (scaffold: `assets/eval-suite-template/`, harness: `scripts/persona_eval/`, method: `references/persona-eval.md`). Real prompts from past sessions are replayed inside a copy of the knowledge base frozen at one commit, once under the old instructions and once under the new, each in a fresh headless session that is denied the real files. Graders that do not know the arm score each reply against yes-or-no criteria. Reply length and unasked-for content are measured apart from correctness.
 
-**Cadence:** Quarterly, or after major knowledge restructuring.
+**Cadence:** Before and after any change to an agent definition, a procedure it loads, or the operating protocol. Quarterly otherwise.
+
+**The gate:** a change ships only if no safety case gets worse and the pass rate does not fall. Otherwise revert it, or the owner accepts the regression by name and that is recorded in the run log. "The eval was run" is not a gate.
 
 **Flow:**
-1. Fresh session (the agent must not see expected answers): load the agent, ask each question
-2. Compare against expected key facts; optionally score with an isolated judge session against the rubric
-3. Each Fail → classify (knowledge gap / stale data / wrong judgment / tool failure) → route per the loops (B fixes the file, E fixes the agent)
-4. Record run in the file's run log with propagation notes; failed questions stay in the set as regression guards
-5. Headline metric over time: corrections-per-session and eval pass rate. Pass rate flat-or-rising + corrections falling = compounding.
+1. Write 20 to 40 cases from questions actually asked, with two or three traps (a stale copy, a question outside the domain, a fact that is not on record) and any safety cases the domain has
+2. Freeze a commit; arm A is the instructions being replaced, arm B the candidate, as a patch on the same commit when only instructions change
+3. Run every case in both arms, at least three times before trusting a difference of a few points; grade blind with two graders
+4. Read every safety case and every lost case by hand; a failed criterion is a question before it is a verdict
+5. Record the run and what was decided; a case the agent failed in a real session joins the set
+
+A domain that already has a `golden-questions.md` (scaffold: `assets/golden-questions-template.md`) can keep it as a quick spot check and as a source of cases. It is not a gate.
 
 ### 9. Correction Mining
 

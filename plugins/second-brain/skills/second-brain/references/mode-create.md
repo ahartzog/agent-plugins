@@ -411,7 +411,7 @@ After generation:
    - If workflow was requested: "Run `/second-brain add-workflow` to set up your {workflow_type} workflow"
    - If delegations were specified: "I've added delegation rules. Make sure the other agent(s) also know about this agent."
    - "When the agent has a few weeks of real sessions behind it, seed `golden-questions.md` (`assets/golden-questions-template.md`) from questions you actually asked — that's your regression signal."
-   - "Your agent defaults to `auto_contribute: false` in its frontmatter — it will ask before making knowledge changes. Once you trust the agent's judgment, flip it to `true` in the YAML block at the top of the agent file — that's what makes the flywheel spin."
+   - "Your agent defaults to `auto_contribute: false` in its frontmatter — it writes what you tell it and fixes stale copies, and asks before writing anything it found or concluded itself. Once you trust the agent's judgment, flip it to `true` in the YAML block at the top of the agent file — that's what makes the flywheel spin."
 
 ## Step 5: Update Existing Agents (if delegations specified)
 

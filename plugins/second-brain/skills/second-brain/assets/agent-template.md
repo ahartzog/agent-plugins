@@ -37,7 +37,7 @@ Good principle: *"Equity decisions are dominated by tax impact; a six-figure del
 
 Bad "principle" (this is a procedure): *"1. Pull holdings. 2. Compare to target. 3. Flag drift."*
 
-**Worked examples make principles stick.** When a principle was learned from a real failure, embed the example: *"(Worked example, {DATE}: {what happened, what it cost, what the procedural lesson was}.)"* A principle with a worked example survives sessions; an abstract rule gets rationalized away.}
+**Keep each principle to a sentence or two with its reason, and put the incident that taught it in `{DOMAIN_FOLDER}/casebook.md`** as its worked example, linked from here. An agent file that collects incident reports only grows, and a file that only grows stops being followed. `scripts/check_agent_file.py` checks the size budget and flags facts (amounts, dates) that belong in a knowledge file.}
 
 - {PRINCIPLE_1}
 - {PRINCIPLE_2}
@@ -50,6 +50,7 @@ Load `{DOMAIN_FOLDER}/overview.md` at the start of any substantive question. Bey
 | File | Answers |
 |------|---------|
 | `{DOMAIN_FOLDER}/overview.md` | Current snapshot + key risks (load first) |
+| `{DOMAIN_FOLDER}/standing-instructions.md` | The owner's instructions to this agent, in their words with dates. Operate mode reads it at session start; the protocol says when a line is added |
 | `{DOMAIN_FOLDER}/{FILE}.md` | {WHAT QUESTION THIS ANSWERS} |
 {ADDITIONAL_KNOWLEDGE_ROWS}
 

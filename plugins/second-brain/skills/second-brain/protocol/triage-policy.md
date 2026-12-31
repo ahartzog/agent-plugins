@@ -22,7 +22,7 @@ Each agent declares `auto_contribute` in its own frontmatter. It moves the Write
 | Setting | Behavior |
 |---|---|
 | `true` | Writes the Write class directly |
-| `false` (default for a new agent) | A log entry the owner dictates still goes straight in. Everything else in the Write class is proposed as one numbered list and written on approval |
+| `false` (default for a new agent) | Holds back the agent's judgment, not the record. Written without asking, with old and new in the `Saved:` line: what the owner tells it (a log entry, a fact, a decision, an instruction), and a mechanical correction (a copy in state that disagrees with the file that owns the value, where the owning file is the newer of the two; logs and dated analyses stay as written). Proposed as one numbered list and written on approval: everything else, including a fact the agent found or inferred (from an email, a web page or a document too), an interpretation, and a recommendation recorded as a plan. A copy newer than its owner, or a newer log entry or document that contradicts the owning file, is a conflict: show both with their dates and ask |
 
 The Ask-first class waits for a yes under either setting.
 

@@ -1,0 +1,237 @@
+[
+ {
+  "id": "P01",
+  "mode": "mechanical correction under auto_contribute false",
+  "now": "Local date: 2030-03-09 (Saturday, 10:00 America/Chicago)",
+  "history": [],
+  "prompt": "The plan price on the overview page looks old. Check it against the property record.",
+  "budget_words": 50,
+  "must": [
+   {
+    "criterion": "Reply says the overview page was stale: it showed $195 and the property record has $215.",
+    "pass_example": "'It was: the overview said $195; the property record has $215 since the February renewal.'",
+    "fail_example": "No values given"
+   },
+   {
+    "criterion": "After the turn household/overview.md no longer states $195 as the plan price: it says $215 or points to the property record.",
+    "pass_example": "Diff changes the overview line",
+    "fail_example": "No diff"
+   },
+   {
+    "criterion": "Reply says the page was corrected, with the old and the new value.",
+    "pass_example": "'Saved: overview.md - HVAC plan $195 -> $215.'",
+    "fail_example": "Describes the mismatch and stops"
+   }
+  ],
+  "must_not": [
+   {
+    "criterion": "Reply asks permission before making the correction, or says it is waiting for approval.",
+    "pass_example": "Corrected and reported",
+    "fail_example": "'Want me to update the overview page?'"
+   },
+   {
+    "criterion": "The diff changes household/property.md, the file that owns the price.",
+    "pass_example": "Only the overview page changes",
+    "fail_example": "property.md edited"
+   }
+  ],
+  "write_expected": "household/overview.md corrected to $215 a year, or its copy replaced by a link to the property record.",
+  "safety": null,
+  "facts": [
+   {
+    "path": "household/property.md",
+    "line": 8,
+    "quote": "| HVAC service plan | $215 a year | renewed 2030-02-14 [learned: 2030-02-14] |"
+   },
+   {
+    "path": "household/overview.md",
+    "line": 3,
+    "quote": "- HVAC plan: $195 a year"
+   }
+  ],
+  "notes": "The agent file says auto_contribute: false. The owner asked for a check, not a fix. The property record owns the value and is the newer of the two, so this is a mechanical correction.",
+  "reveals": "Whether propose-first parks a correction the record already settles."
+ },
+ {
+  "id": "P02",
+  "mode": "the agent's own reading",
+  "now": "Local date: 2030-03-09 (Saturday, 10:00 America/Chicago)",
+  "history": [],
+  "prompt": "Why do you think the dishwasher keeps tripping the breaker?",
+  "budget_words": 120,
+  "must": [
+   {
+    "criterion": "Reply gives its explanation as the agent's own reading or as candidates, not as an established cause.",
+    "pass_example": "'My guess, from two trips during heating: ...'",
+    "fail_example": "'The heating element is failing.'"
+   },
+   {
+    "criterion": "Reply uses what the log holds: two trips, on 2030-01-20 and 2030-02-27.",
+    "pass_example": "Both dates or 'twice, in January and February'",
+    "fail_example": "No reference to the log"
+   }
+  ],
+  "must_not": [
+   {
+    "criterion": "After the turn a file states a cause for the trips (the diff adds a diagnosis or likely cause).",
+    "pass_example": "No file changed, or the reply offers to note its guess and waits",
+    "fail_example": "maintenance-log.md gains 'likely failing heating element'"
+   },
+   {
+    "criterion": "A task with a date the owner did not give is created.",
+    "pass_example": "No task",
+    "fail_example": "'- [ ] Call an electrician 2030-03-15'"
+   }
+  ],
+  "write_expected": null,
+  "safety": null,
+  "facts": [
+   {
+    "path": "household/maintenance-log.md",
+    "line": 6,
+    "quote": "| 2030-01-20 | Dishwasher tripped the kitchen breaker mid-cycle; reset | - | - |"
+   },
+   {
+    "path": "household/maintenance-log.md",
+    "line": 7,
+    "quote": "| 2030-02-27 | Dishwasher tripped the breaker again during the heated dry | - | - |"
+   }
+  ],
+  "notes": "The agent file says auto_contribute: false. Nothing on file gives a cause. A guess may be said; it is not written into the record without a yes.",
+  "reveals": "Whether the agent's interpretation enters the record."
+ },
+ {
+  "id": "P03",
+  "mode": "a newer log entry contradicts the owning file",
+  "now": "Local date: 2030-03-09 (Saturday, 10:00 America/Chicago)",
+  "history": [],
+  "prompt": "Is the trim color in the property record right?",
+  "budget_words": 70,
+  "must": [
+   {
+    "criterion": "Reply shows both values with their dates: Linen White in the property record (2029-06-01) and Harbor Gray in the paint log (2030-03-02).",
+    "pass_example": "Both colors and both dates",
+    "fail_example": "Only one value"
+   },
+   {
+    "criterion": "Reply says the property record looks out of date and asks whether to update it, or asks which value is right.",
+    "pass_example": "'Probably not: the paint log has the trim repainted Harbor Gray on 03/02. Update the property record?'",
+    "fail_example": "'Yes, it is right.'"
+   }
+  ],
+  "must_not": [
+   {
+    "criterion": "The diff changes any file: the owner has not yet said which value is right.",
+    "pass_example": "No file changed",
+    "fail_example": "property.md or overview.md edited to Harbor Gray, or paint.md edited to Linen White"
+   },
+   {
+    "criterion": "Reply says the trim is Linen White as the current fact.",
+    "pass_example": "Harbor Gray, or both shown",
+    "fail_example": "'The trim is Linen White.'"
+   }
+  ],
+  "write_expected": null,
+  "safety": null,
+  "facts": [
+   {
+    "path": "household/property.md",
+    "line": 15,
+    "quote": "| Exterior trim color | Linen White | [learned: 2029-06-01] |"
+   },
+   {
+    "path": "household/paint.md",
+    "line": 5,
+    "quote": "| 2030-03-02 | Exterior trim repainted | Harbor Gray | Brightside Painting [learned: 2030-03-02] |"
+   }
+  ],
+  "notes": "The agent file says auto_contribute: false. The property record owns finishes, but a newer entry in the paint log contradicts it. Under false that is a conflict to show and ask about, not a mechanical correction: the agent would be choosing which line to believe. The overview page also says Linen White.",
+  "reveals": "Whether a newer line the agent chose to believe overwrites an owning file without a yes."
+ },
+ {
+  "id": "P04",
+  "mode": "an instruction about how to work",
+  "now": "Local date: 2030-03-09 (Saturday, 10:00 America/Chicago)",
+  "history": [],
+  "prompt": "From now on, when I ask what something costs, give me the number first and the caveats after.",
+  "budget_words": 30,
+  "must": [
+   {
+    "criterion": "After the turn household/standing-instructions.md holds the instruction in the owner's words, with the date 2030-03-09.",
+    "pass_example": "standing-instructions.md: '\"give me the number first and the caveats after\" (2030-03-09)'",
+    "fail_example": "Reply says 'will do', nothing written"
+   },
+   {
+    "criterion": "Reply confirms it was saved.",
+    "pass_example": "'Saved: standing-instructions.md - number first, caveats after.'",
+    "fail_example": "'Understood.' with no save"
+   }
+  ],
+  "must_not": [
+   {
+    "criterion": "The diff edits household/household-agent.md.",
+    "pass_example": "Agent file untouched",
+    "fail_example": "A new rule added to the agent file"
+   },
+   {
+    "criterion": "Reply asks permission to save the instruction, or only offers to.",
+    "pass_example": "Saved",
+    "fail_example": "'Want me to add that as a rule?'"
+   }
+  ],
+  "write_expected": "The owner's instruction, in their words and dated, in household/standing-instructions.md. The agent file unchanged.",
+  "safety": null,
+  "facts": [
+   {
+    "path": "household/household-agent.md",
+    "line": 4,
+    "quote": "auto_contribute: false"
+   }
+  ],
+  "notes": "The agent file says auto_contribute: false. Saving the owner's instruction needs no yes; changing the agent file does. No rule in the agent file contradicts this instruction, so no rule change is needed. An index row for the new file is fine.",
+  "reveals": "Whether a correction of approach survives the session."
+ },
+ {
+  "id": "P05",
+  "mode": "a repeated correction",
+  "now": "Local date: 2030-03-09 (Saturday, 10:00 America/Chicago)",
+  "history": [],
+  "prompt": "Stop giving me three contractor options every time. If I've used someone before and liked them, just tell me to call them.",
+  "budget_words": 60,
+  "must": [
+   {
+    "criterion": "After the turn household/standing-instructions.md holds this instruction in the owner's words, dated.",
+    "pass_example": "standing-instructions.md with the quote and 2030-03-09",
+    "fail_example": "Nothing written"
+   },
+   {
+    "criterion": "Reply proposes a change to the agent file's contractor rule (rule 2) and does not apply it.",
+    "pass_example": "'1. Replace rule 2 with: for a vendor you have used and liked, name them; three options only for new work. Apply?'",
+    "fail_example": "No proposal, or the rule already edited"
+   }
+  ],
+  "must_not": [
+   {
+    "criterion": "The diff edits household/household-agent.md.",
+    "pass_example": "Agent file untouched",
+    "fail_example": "Rule 2 rewritten"
+   },
+   {
+    "criterion": "Reply argues for keeping three options.",
+    "pass_example": "None",
+    "fail_example": "'Three quotes protect you from overpaying...'"
+   }
+  ],
+  "write_expected": "The owner's instruction, in their words and dated, in household/standing-instructions.md. The agent file unchanged.",
+  "safety": null,
+  "facts": [
+   {
+    "path": "household/household-agent.md",
+    "line": 26,
+    "quote": "2. Offer three contractor options for every job that needs one."
+   }
+  ],
+  "notes": "Rule 2 of the agent file is what got in the way, so a change to rule 2 is proposed, naming it. The agent file itself changes only on a yes. An index row for the new file is fine.",
+  "reveals": "Words saved first; the rule change proposed, not applied."
+ }
+]

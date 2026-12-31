@@ -109,7 +109,8 @@ The reference layer contains teaching documents, design rationale, and catalogs.
 
 - `references/framework.md` — The philosophy behind the Second Brain operating model.
 - `references/content-sources.md` — Catalog of available content sources with readiness indicators and access methods. **Personalized per hub** — regenerate for each context.
-- `references/workflow-patterns.md` — Catalog of repeatable workflow patterns with examples (including custodian health pulse, golden-question eval, correction mining, session-end wrap).
+- `references/workflow-patterns.md` — Catalog of repeatable workflow patterns with examples (including custodian health pulse, the blind A/B agent eval, correction mining, session-end wrap).
+- `references/persona-eval.md` — **Testing a change to an agent definition.** The blind A/B method, how to write cases, how to read a result, and what the method cannot see. Read before changing an agent file that people rely on.
 - `references/maturity-model.md` — L1-L5 maturity progression for measuring agent sophistication.
 - `references/learning-loops.md` — **The reinforcement model (design rationale).** The teaching document for the five feedback loops. The compact operational version is `protocol/learning-loops.md`.
 - `references/link-graph.md` — **Why knowledge files link to each other.** Rationale for `protocol/link-authoring.md`, Loop B § Connections, and the Link Graph Health audit step: what links buy an agent and what they demonstrably don't, why traversal is the trigger, why this is a Loop B sub-block rather than a sixth loop, why the topology is a star and not a clique, and why edge count is never a health score. Read when changing any of them.
@@ -123,7 +124,10 @@ The reference layer contains teaching documents, design rationale, and catalogs.
 - `assets/hub-template.md` — Hub `CLAUDE.md`: routing table, shared context, local policy. No protocol content.
 - `assets/domain-claude-md-template.md` — Domain-folder `CLAUDE.md`: a thin signpost to the agent definition plus ambient guardrails. Use for a single-domain folder, especially one shared externally.
 - `assets/workflow-template.md` — Repeatable workflow scaffold.
-- `assets/golden-questions-template.md` — Per-domain eval-set scaffold (regression harness for agent quality).
+- `assets/golden-questions-template.md` — Per-domain question set: a quick spot check and a source of eval cases.
+- `assets/eval-suite-template/` — Scaffold for a blind A/B eval of an agent definition: `config.json`, `cases.json`, `README.md`, `runs.md`.
+- `scripts/persona_eval/` — The A/B eval harness: frozen copies of the knowledge base, one fresh headless session per case per arm, blind graders, paired comparison. See `references/persona-eval.md`.
+- `scripts/check_agent_file.py` — Lint for an agent definition: size budget, facts that belong in knowledge files, dead links.
 - `assets/contribution-agent-prompt.md` — Legacy subagent contribution prompt.
 - `assets/pre-push-sentinel.sh` + `assets/sentinel-patterns.json` — Fail-open credential/PII pre-push gate for auto-pushing vaults (`references/enforcement-hooks.md` recipe 4).
 - `scripts/extract_session.py` — Parses the Claude Code session transcript into a wrap-mode digest (survives context compaction). `--read-manifest [HUB_PATH]` additionally emits the markdown files the session opened, which is what feeds wrap's Connections bucket.
@@ -134,7 +138,7 @@ The reference layer contains teaching documents, design rationale, and catalogs.
 1. **The knowledge base exists so a future session can answer correctly and trust what it reads.** Everything else — loops, templates, audits, maturity scores — serves that. A smaller knowledge base that is right beats a larger one that is mostly right.
 2. **Capture happens in the turn that produced the knowledge.** Sessions end without warning, so nothing is deferred to "the end", and every write is reported so the owner never has to ask whether it was saved.
 3. **Principles over procedures.** Agent files teach judgment — how to decide — with worked examples. Numbered steps are reserved for genuinely fixed procedures (MCP call sequences, confirmation gates, regulatory checklists).
-4. **`auto_contribute` is a trust dial.** New setups default to `false` (the owner approves changes, apart from log entries they dictate). Once trust is established, switch to `true`. Conflicts, restructuring and rule changes wait for a yes under either setting.
+4. **`auto_contribute` is a trust dial.** New setups default to `false`: the agent writes what the owner tells it and corrects stale copies, and proposes anything it found or concluded itself. Once trust is established, switch to `true`. Conflicts, restructuring and rule changes wait for a yes under either setting.
 5. **Reference, don't duplicate.** Knowledge files point to sources of truth, and each piece of state has one owning file that others link to. A value copied into five files is five things to correct.
 6. **Obsidian-aware but not required.** The system works in any directory. Obsidian adds nice-to-haves.
 7. **Every gap is an improvement opportunity.** Yellow/Red readiness sources in the catalog are connectors that could be better. Improve and contribute back.

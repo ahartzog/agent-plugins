@@ -4,6 +4,35 @@ All notable changes to the **second-brain** plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this plugin uses [Semantic Versioning](https://semver.org/). The version at the top of each release must match `.claude-plugin/plugin.json`. See the repo-level [CONTRIBUTING.md](../../CONTRIBUTING.md) for what counts as a change and how to pick a bump level.
 
+## [4.0.0] — 2026-12-31
+
+**Breaking: `auto_contribute: false` means something different.** It used to mean "the agent asks before every knowledge change except a log entry you dictate". It now means "the agent writes what you tell it and brings a stale copy into line with its owning file, and asks before writing anything it found or concluded itself". No file moves and there is nothing to migrate, but an agent set to `false` will write more without asking once you update. To keep the old behavior for a folder, say so in that folder's `CLAUDE.md`: a stricter local rule wins over the protocol.
+
+Three more changes come from the same work: auditing one long-lived agent, reworking its definition, and testing the rework blind against the old one.
+
+### Changed
+- **`auto_contribute: false` holds back judgment, not the record** (`protocol/operating-protocol.md` § What needs a yes first, `protocol/triage-policy.md`). Written without asking: what the owner tells the agent (a log entry, a fact, a decision, an instruction), and a mechanical correction, which is a copy in state that disagrees with the file that owns the value, where the owning file is the newer of the two. Old and new go in the `Saved:` line. Still proposed: a fact the agent found or inferred (from an email, a web page or a document too), an interpretation, a recommendation recorded as a plan. A copy newer than its owner, or a newer log entry that contradicts the owning file, is shown with both values and asked about. Why: under the old wording, corrections the record already settled sat waiting for a yes. On the fixture in `tests/`, an agent asked to check a stale line against its owner asked permission in 3 runs of 3 under the 3.0.2 protocol and corrected it in 3 of 3 under this one.
+- **A correction of the agent's approach is saved in the owner's words first** (`protocol/operating-protocol.md` § Changing how an agent behaves). The words, the date and what they cover go to `standing-instructions.md` in the domain folder, in the same turn, with no yes needed. Operate mode now reads that file at session start (`references/mode-operate.md` step 3), so the instruction is in force without any edit to the agent file. A saved instruction does not lift a safety rule or a rule about what needs a yes. Why: an instruction that existed only in a conversation had to be given again in later sessions before it became a rule. On the fixture, the old protocol saved nothing in 3 runs of 3; this one saved the owner's words in 3 of 3 and left the agent file alone.
+- **A rule change is proposed only when the agent file is in the way** (same section): when a rule in it says otherwise, or a saved instruction was missed again. The proposal names any rule it replaces, the incident goes in the domain's casebook, and a file at its size budget sends the new rule to a procedure opened on demand. Why: a definition that takes a paragraph per incident only grows, and a file that only grows stops being followed.
+- **An eval is a gate** (same section, `references/workflow-patterns.md` § 8). Where a domain has an eval, a change to the agent file lands only after the eval, old against new, shows no safety case worse and no fall in the pass rate, or the owner accepts the regression by name. A change approved when there is no time to run it is recorded as pending.
+- **`references/workflow-patterns.md` § 8** is now the blind A/B agent eval. The golden-question set stays as a quick spot check and a source of cases.
+- **`assets/agent-template.md`** lists `standing-instructions.md` and replaces "embed the worked example" with "keep the rule short, put the incident in the casebook". `assets/hub-template.md`, `SKILL.md`, `README.md`, `DESIGN-GOALS.md` and `references/mode-create.md` describe `false` as it now works.
+- **`tests/protocol-scenarios.md`** — scenarios 1 and 2 expect the owner's words saved on a correction; four new measures; scenario 4 covers `auto_contribute: false`.
+- **`protocol/operating-protocol.md`** grew from about 9.6 KB to about 12.2 KB (83 lines). It is still the one file operate mode loads.
+
+### Added
+- **`scripts/persona_eval/`** — the A/B harness: `build.py` (frozen copies; an arm is a commit or a commit plus a patch; the answer key is hidden; a failed build is never reused as an arm), `run_one.sh` (one fresh headless session per run; reading, editing and writing denied on the real knowledge base; an unfinished run restarts from a clean copy), `collect.py` (blind grading packets), `grade_one.sh`, `agg.py` (arm metrics on the cases graded in both arms, every run's safety votes, the cases where safety got worse, and a list of everything left out), `parse_out.py` (rejects usage-limit notices and blocked runs). Driven by a per-suite `config.json`.
+- **`references/persona-eval.md`** — the method, the case format, the commands, how to read a result, the gate, and what the method cannot see.
+- **`assets/eval-suite-template/`** — `config.json`, `cases.json` with two invented example cases, `README.md`, `runs.md`.
+- **`scripts/check_agent_file.py`** — lint for an agent definition: a size budget, facts that belong in knowledge files (amounts, dates, struck-through and superseded text, any `--forbid` pattern), dead wikilinks, and a budget for procedure files.
+- **`tests/fixture-hub/`, `tests/fixture-eval/`, `tests/build_fixture_eval.py`** — an invented household knowledge base, five cases, and a builder that sets up an old-versus-new protocol comparison in one command. On it, the 3.0.2 protocol passed 55% of the criteria and this one 100% (15 runs each, two graders).
+- **`references/enforcement-hooks.md` recipe 5** — re-reading the agent definition after compaction: a launcher-note paragraph and a `SessionStart` hook with the `compact` matcher.
+- Unit tests for the lint, the fixture builder and the harness's pure functions in `scripts/test_scripts.py`.
+
+### Known limits
+- The lifecycle modes (create, adopt, audit, improve) still point at `golden-questions.md`; they have not been rewritten around the A/B eval.
+- The harness has been run with Claude Code headless sessions on macOS only. A test session's shell is not sandboxed: the file tools are denied on the real knowledge base, which is a strong guard and not a guarantee.
+
 ## [3.0.2] — 2026-11-24
 
 Replies stop carrying commit details. The `Saved:` line already tells the owner what was written; a hash, a branch name or "not pushed" after it was noise on every write-turn. Nothing to do after pulling: agents still commit each write-turn exactly as before, and only the reply changes.

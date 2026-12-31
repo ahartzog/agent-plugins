@@ -1,0 +1,11 @@
+{
+ "owner": "{OWNER_FIRST_NAME}",
+ "persona": "{AGENT_NAME}",
+ "role": "{ONE LINE: what this agent is for}",
+ "invocation": "/{AGENT_COMMAND}",
+ "invocation_text": "Read `{DOMAIN_FOLDER}/{AGENT_FILE}.md` using the Read tool, then follow its instructions exactly for the rest of this conversation.",
+ "session_lines": [],
+ "channel": "It is a terminal session on the owner's computer.",
+ "cases": "cases.json",
+ "hide": ["{DOMAIN_FOLDER}/evals"]
+}

@@ -74,9 +74,9 @@ The same discipline applies to what Operate mode loads. `protocol/operating-prot
 
 ### 7. auto_contribute Is a Trust Dial
 
-New setups default to `auto_contribute: false` (user approves every knowledge change). As users build trust in the agent's judgment, they switch to `true` (agent writes directly to knowledge files, reports at session end). Contradictions and structural changes always prompt regardless of setting.
+New setups default to `auto_contribute: false` (the agent writes what the user tells it and corrects stale copies; anything it found or concluded itself is proposed first). As users build trust in the agent's judgment, they switch to `true` (agent writes directly to knowledge files, reports at session end). Contradictions and structural changes always prompt regardless of setting.
 
-**Why:** The full autonomous pipeline (Apiary's inbox model) is too heavyweight for single-user local agents. But pure self-discipline (agents following their own rules) is unreliable. `auto_contribute` gives users a binary between "I approve everything" and "you write directly, I review at session end" — with structural enforcement that certain categories (contradictions, custodian changes) always need human judgment. The operating protocol's capture rules apply under either setting — the setting only controls whether a contribution is written or proposed.
+**Why:** The full autonomous pipeline (Apiary's inbox model) is too heavyweight for single-user local agents. But pure self-discipline (agents following their own rules) is unreliable. `auto_contribute` gives users a binary between "I approve what the agent itself concludes" and "you write directly, I review at session end" — with structural enforcement that certain categories (contradictions, custodian changes) always need human judgment. The operating protocol's capture rules apply under either setting — the setting only controls whether a contribution is written or proposed.
 
 **Implication for contributors:** New triage categories should default to always-prompt until there's empirical evidence they're safe for auto-apply. The triage policy can evolve via Loop C data, but reclassifications require user approval.
 

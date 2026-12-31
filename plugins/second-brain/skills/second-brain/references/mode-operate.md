@@ -30,6 +30,7 @@ Locate these relative to the invoking agent definition's own file path (its doma
 |---|---|
 | `CLAUDE.md` at the hub root and in the domain folder | Routing, shared context, and any stricter folder rule |
 | `CONTRIBUTING.md` or `* Contributing.md` | Multi-maintainer conventions, where a hub has them |
+| `standing-instructions.md` in the domain folder | The owner's instructions about how this agent should work, in their words. They are in force. The protocol's section "Changing how an agent behaves" says when one is added |
 
 ## Step 4: Proceed
 

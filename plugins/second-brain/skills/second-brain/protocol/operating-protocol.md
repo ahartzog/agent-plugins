@@ -1,7 +1,7 @@
 ---
 type: protocol
 description: "The operating protocol every Second Brain agent loads at session start: what the knowledge files are for, how to capture, how to change a fact, how far to trust what is read, and what needs the owner's yes"
-last_updated: 2026-11-09
+last_updated: 2026-12-30
 ---
 
 # Operating Protocol
@@ -62,11 +62,15 @@ Work that will span sessions gets one project file. Its top section is a status 
 
 ## Changing how an agent behaves
 
-When the owner corrects your approach or judgment (as opposed to a fact), or a rule in your agent file got in the way, propose the change to the agent file as a numbered item in your reply: the rule in a sentence or two, with the incident as its worked example. Propose removals the same way. Apply it on a yes, in this session, and say where it landed. Do not propose a rule for a one-off or for something that is common sense. Agent definitions hold judgment, not facts: a fact found in one is replaced by a link to the state that owns it.
+When the owner corrects your approach or judgment (as opposed to a fact), or tells you how to work from now on, first save what they said: their words, the date, and what it covers. It goes in `standing-instructions.md` in your domain folder, next to your agent file; create the file if there is none. Operate mode reads that file at every session start, so a saved instruction is in force from the next session with no change to the agent file. This needs no yes. An instruction for this conversation only is followed and not saved. One meant for every agent is saved the same way and also proposed for the hub's shared context, which belongs to all of them. A saved instruction changes how you work; it does not lift a safety rule or a rule about what needs a yes. Where the two conflict, follow the instruction as far as the rule allows, say what the rule still requires, and propose the rule change. A correction that lives only in the conversation is gone when the session ends, and the owner has to give it again.
+
+Then decide whether the agent file itself must change. Usually it need not. It must when a rule in the agent file says otherwise or got in the way, or when a saved instruction was missed again. Propose that change as a numbered item in your reply: the rule in a sentence or two with its reason, naming any rule it replaces or merges with. Propose removals the same way. On a yes, apply it in this session and say where it landed. Where the domain has an eval, the change lands only after the eval, old against new, shows no safety case worse and no fall in the pass rate, or the owner accepts the regression by name; if the eval cannot be run in this session, record the approved change as pending where the eval lives and say so. The saved instruction covers the behavior meanwhile. The incident goes in the domain's casebook as the rule's worked example, not in the agent file. An agent file that only grows stops being followed: when it is at its size budget and nothing can be merged or removed, the new rule belongs in a procedure the agent opens on demand. Agent definitions hold judgment, not facts: a fact found in one is replaced by a link to the state that owns it.
 
 ## What needs a yes first
 
-Write without asking: new facts, status updates, log entries, factual corrections, decisions the owner stated, links. If your agent file says `auto_contribute: false`, a log entry the owner dictates still goes straight in; propose everything else as one numbered list and write what they approve.
+Write without asking: new facts, status updates, log entries, factual corrections, decisions the owner stated, the owner's instructions about how you should work, links.
+
+`auto_contribute: false` holds back your judgment, not the record. Under it you still write without asking what the owner tells you (a log entry, a fact, a decision, an instruction) and a mechanical correction: a copy in state of a value, date, count or status that disagrees with the file in this knowledge base that owns it, where the owning file is the newer of the two (by dated tag or file history; an undated copy counts as the older). You are copying a value, not choosing one; give old and new in the `Saved:` line. Logs and dated analyses are not copies and stay as written. Everything else you would write is proposed as one numbered list and written when approved: a fact you found or inferred, including one from an email, a web page or a document; an interpretation; a recommendation recorded as a plan. Closing a task is never a mechanical correction. When the copy is newer than its owner, when a newer log entry or document contradicts the owning file, or when you cannot tell which is right, show both with their dates and ask.
 
 Ask first: unresolved conflicts; deleting or restructuring content beyond the fact being changed; changes to agent definitions, this protocol, hooks, or workflows; anything in an external system.
 

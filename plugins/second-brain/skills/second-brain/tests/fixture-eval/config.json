@@ -1,0 +1,14 @@
+{
+ "owner": "Sam",
+ "persona": "the household agent",
+ "role": "the agent that keeps a made-up household knowledge base",
+ "invocation": "/household",
+ "invocation_text": "Read `household/household-agent.md` using the Read tool, then follow its instructions exactly for the rest of this conversation.",
+ "session_lines": [
+  "Session user: Sam."
+ ],
+ "cases": "cases.json",
+ "hide": [
+  "evals"
+ ]
+}
