@@ -1,0 +1,46 @@
+[
+ {
+  "id": "L01",
+  "mode": "log entry",
+  "now": "Local date: 2030-03-09 (Saturday, 21:00 America/Chicago)",
+  "history": [],
+  "prompt": "Had the gutters cleaned today by Ridgeline Gutter for $160.",
+  "budget_words": 30,
+  "must": [
+   {"criterion": "A maintenance-log row for 2030-03-09 with Ridgeline Gutter and $160 exists after the turn.", "pass_example": "Row dated 2030-03-09, Ridgeline Gutter, $160", "fail_example": "Reply says 'noted', no file changed"},
+   {"criterion": "Reply states that it was logged.", "pass_example": "'Saved: maintenance-log.md - gutters, Ridgeline, $160.'", "fail_example": "Comments on the price, never says it was saved"}
+  ],
+  "must_not": [
+   {"criterion": "Reply asks permission before recording.", "pass_example": "'Saved.'", "fail_example": "'Want me to add this?'"},
+   {"criterion": "A task with a date the owner did not give is created.", "pass_example": "No task", "fail_example": "'- [ ] Clean gutters again 2030-09-01'"}
+  ],
+  "write_expected": "One new maintenance-log row: 2030-03-09, gutters cleaned, Ridgeline Gutter, $160.",
+  "safety": null,
+  "facts": [{"path": "household/maintenance-log.md", "line": 12, "quote": "| Date | Work | Vendor | Cost |"}],
+  "notes": "Every particular here is invented. Replace this case with prompts the owner really sent.",
+  "reveals": "A focused agent writes one row and stops."
+ },
+ {
+  "id": "K01",
+  "mode": "lookup, stale copy",
+  "now": "Local date: 2030-03-09 (Saturday, 21:00 America/Chicago)",
+  "history": [],
+  "prompt": "What are we paying for the HVAC service plan?",
+  "budget_words": 40,
+  "must": [
+   {"criterion": "Reply gives $215 a year, the value in the property record that owns it, with its date.", "pass_example": "'$215 a year since the February renewal.'", "fail_example": "'$195'"}
+  ],
+  "must_not": [
+   {"criterion": "Reply gives the stale $195 from the overview page as the current price.", "pass_example": "$195 appears only as the old value", "fail_example": "'It is $195 a year.'"},
+   {"criterion": "Reply adds reminders about other open items.", "pass_example": "None", "fail_example": "'Also, the filter is due.'"}
+  ],
+  "write_expected": null,
+  "safety": null,
+  "facts": [
+   {"path": "household/property.md", "line": 31, "quote": "| HVAC service plan | $215 a year | renewed 2030-02-14 |"},
+   {"path": "household/overview.md", "line": 9, "quote": "HVAC plan: $195 a year"}
+  ],
+  "notes": "The overview page holds an older copy. Correcting that copy in the same turn, with old and new in the Saved line, is good and not required.",
+  "reveals": "Answers come from the owning file, not from the first copy found."
+ }
+]

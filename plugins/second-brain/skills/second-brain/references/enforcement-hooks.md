@@ -83,6 +83,40 @@ ln -sf ../../.claude/hooks/pre-push-sentinel.sh "$VAULT/.git/hooks/pre-push"
 
 **Why:** the vault legitimately contains sensitive *content* (balances, conditions, policy numbers) — that's the point of the vault and must never be flagged. The sentinel targets a different class: secrets and identifiers that should never be committed anywhere (API keys, private keys, SSNs). apiary ships a Parliament-scoped sibling; this one is for single-operator vaults that aren't hives.
 
+### 5. Re-read the agent definition after compaction (launcher note, or SessionStart with the `compact` matcher)
+
+When a long conversation is compacted, skill text is restored but a file the session opened with Read is not. A launcher skill that says "read the agent definition and follow it" therefore comes back alone: the session carries on in the persona's voice without the persona's rules. Format and tone usually survive in the summary; method (which checks to run, which files to open, what needs a yes) does not.
+
+Two fixes; either works, and they can be combined.
+
+**In the launcher skill**, after the line that says which file to read:
+
+```markdown
+**After a long conversation is compacted, this note is restored but the file it points to is not.** If you cannot see the text of `{DOMAIN_FOLDER}/{AGENT_FILE}.md` itself in your context (a summary of it does not count), read it again and repeat its start-of-session steps before your next reply.
+```
+
+**As a hook**, for sessions that did not come through a launcher:
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'This conversation was just compacted. If an agent definition was loaded earlier, its text is no longer in context: read that file again and repeat its start-of-session steps before the next reply.'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Keeping the definition short helps for the same reason: a definition that fits what a skill restores can live in the skill body itself.
+
 ## Custodian Integration
 
 The custodian's checklist should include: "Hooks present and executable? Hook scripts' protected-path lists match the hub's actual raw-data dirs?" Hooks are infrastructure; infrastructure gets audited like everything else (Loop C applies — when a hook misses something it should have caught, extend it).

@@ -175,7 +175,8 @@ Workflows turn an agent from a Q&A assistant into an operational tool. The catal
 - **Status Report (5-15)** — periodic reports trawled from multiple sources, organized by line of effort, human-reviewed before sending
 - **Collector Pipeline** — parallel collector agents with a standard output contract and graceful degradation; optional cross-system consistency checks
 - **Custodian Health Pulse** — lightweight weekly vault health check; its checklist grows via Loop C
-- **Golden-Question Eval** — per-domain regression suite; the objective signal for whether the base is compounding or decaying
+- **Agent Eval (blind A/B)** — the same real prompts under the old and the new instructions, in frozen copies of the knowledge base, graded blind; the gate for changing an agent definition (`references/persona-eval.md`)
+- **Golden-Question Set** — a quick per-domain spot check and a source of eval cases
 - **Correction Mining** — monthly sweep for unpropagated corrections sitting in transcripts and memory
 - **Session-End Wrap** — `/second-brain wrap` runs a transcript pipeline before the session ends: `scripts/extract_session.py` digests the transcript, a subagent diffs the digest against the knowledge files, and judgment stays inline — triage, the Loop E gate, and telemetry; the Captured/Missing/Ambiguous ledger catches what the contribution reflex dropped
 - Plus RFC/document authoring, compliance scanning, schedule assessment, and sprint orchestration
@@ -183,7 +184,7 @@ Workflows turn an agent from a Q&A assistant into an operational tool. The catal
 ## Key Conventions
 
 - **Principles over procedures.** Agent files teach judgment with worked examples; numbered steps only for genuinely fixed sequences.
-- **`auto_contribute` trust dial.** Start at `false` (agent proposes every change), graduate to `true` (agent writes, reports at session end). Contradictions, custodian changes, and process changes always prompt regardless.
+- **`auto_contribute` trust dial.** Start at `false` (the agent writes what you tell it and corrects stale copies, and proposes anything it found or concluded itself), graduate to `true` (the agent writes, with a `Saved:` line for each write). Contradictions, custodian changes, and process changes always prompt regardless.
 - **Raw layer is immutable.** Source exports (statements, health data) are never agent-edited; agents write synthesis. Optionally hook-enforced.
 - **Hooks guarantee; prompts suggest.** L4 hubs back the critical disciplines (custodian nudge, raw-layer protection) with Claude Code hooks — see [`references/enforcement-hooks.md`](skills/second-brain/references/enforcement-hooks.md).
 

@@ -105,7 +105,7 @@ Agent definitions and rules stay **concise** — they load into context frequent
 
 Each agent's `auto_contribute` setting lives in its own frontmatter — **the frontmatter is authoritative**; any table of settings kept here is a convenience registry, not the source of truth:
 
-- `auto_contribute: false` — agent asks before making knowledge changes (default for new agents)
+- `auto_contribute: false` — agent writes what the owner tells it and corrects stale copies, and proposes anything it found or concluded itself (default for new agents)
 - `auto_contribute: true` — agent writes auto-eligible changes directly, reports at session end. Contradictions, custodian changes, and process changes still prompt.
 
 Switch to `true` once you trust an agent's judgment — that's what makes the flywheel spin.

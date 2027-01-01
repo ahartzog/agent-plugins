@@ -9,7 +9,9 @@ last_updated: {TODAY}
 
 # {DOMAIN_NAME} — Golden Questions
 
-Regression eval for this domain's agent. 10-20 high-signal questions where a wrong answer would actually matter — not questions where any fluent response passes.
+A quick spot check for this domain's agent. For deciding whether a change to the agent definition ships, use the blind A/B eval instead (`assets/eval-suite-template/`, `references/persona-eval.md`): one run of a question set cannot tell a real difference from noise.
+
+A question set for this domain's agent. 10-20 high-signal questions where a wrong answer would actually matter — not questions where any fluent response passes.
 
 **Sourcing rules:**
 - Pull from real past sessions (questions actually asked)
